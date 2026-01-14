@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Calculator</title>
+</head>
+
+<body>
+
+    <table id="cal-body">
+        <tr>
+            <td id="result_display" colspan="4"></td>
+        </tr>
+        <tr>
+            <td colspan="2"><input type="number" id="inp1"></td>
+            <td colspan="2"><input type="number" id="inp2"></td>
+        </tr>
+        <tr>
+            <td><button id="add">+</button></td>
+            <td><button id="sub">-</button></td>
+            <td><button id="mul">*</button></td>
+            <td><button id="div">/</button></td>
+        </tr>
+    </table>
+</body>
+
+</html>
+<style>
+    body {
+        background-color: rgb(16, 3, 45);
+        text-align: center;
+    }
+
+    #cal-body {
+        height: 500px;
+        width: 700px;
+        border-radius: 10px;
+        background-color: rgb(32, 32, 72);
+        margin-left: 400px;
+        margin-top: 100px;
+
+
+    }
+
+    #result_display {
+        background-color: rgb(16, 3, 45);
+        color: aliceblue;
+        font-size: 50px;
+
+    }
+
+    table {
+        padding: 20px;
+        border-collapse: separate;
+        border-spacing: 15px;
+    }
+
+    td {
+        border-radius: 10px;
+        background-color: rgb(16, 3, 45);
+        height: 33%;
+
+    }
+
+    input,
+    button {
+        height: 100%;
+        width: 100%;
+        border-radius: 10px;
+        background-color: rgb(14, 14, 43);
+        color: aliceblue;
+        font-size: 50px;
+        text-align: center;
+    }
+    button{
+        background-color: black;
+    }
+
+    button:hover,input:hover{
+        background-color: rgb(174, 174, 233);
+        color: rgb(58, 58, 186);
+    }
+
+    #result_display:hover{
+        background-color: rgb(32, 32, 72);
+        border: 2px solid black;
+    }
+
+    button:active{
+        background-color: black;
+        color: aliceblue;
+    }
+</style>
+<script>
+    let input1 = document.getElementById('inp1'); 
+    let input2 = document.getElementById('inp2');
+    let display = document.getElementById('result_display');
+    let add = document.getElementById('add');
+    let sub = document.getElementById('sub');
+    let mul = document.getElementById('mul');
+    let div = document.getElementById('div');
+
+    add.addEventListener('click', event => {
+         let user_input1 = parseInt(input1.value);
+         let user_input2 = parseInt(input2.value);
+        display.textContent = user_input1+user_input2;
+    }
+    )
+
+    sub.addEventListener('click', event => {
+         let user_input1 = parseInt(input1.value);
+         let user_input2 = parseInt(input2.value);
+        display.textContent = user_input1-user_input2;
+    }
+    )
+
+    mul.addEventListener('click', event => {
+         let user_input1 = parseInt(input1.value);
+         let user_input2 = parseInt(input2.value);
+        display.textContent = user_input1*user_input2;
+    }
+    )
+
+    div.addEventListener('click', event => {
+         let user_input1 = parseInt(input1.value);
+         let user_input2 = parseInt(input2.value);
+         if(user_input2 === 0)
+         {
+            display.textContent = "Invalid!";
+         }
+         else
+         {
+            display.textContent = user_input1/user_input2;
+         }
+        
+    }
+    )
+</script>
